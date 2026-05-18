@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autohaus Müller – KFZ-Meisterwerkstatt im Allgäu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:#111210;--dark2:#1C1D19;--amber:#D4891A;--amber-light:#F0A830;
+  --amber-pale:#FFF4E0;--white:#FAFAF8;--text:#1C1C1A;--muted:#6B6B67;
+  --border:#E2E2DC;--radius:10px;--radius-lg:16px;--px:clamp(1.25rem,5vw,5rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);line-height:1.6;overflow-x:hidden;}
+img{max-width:100%;display:block;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:0 var(--px);height:60px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-mark{width:34px;height:34px;background:var(--amber);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;color:#fff;}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:#fff;line-height:1.2;}
+.nav-logo-sub{display:block;font-size:9.5px;font-weight:400;color:var(--amber);letter-spacing:1.2px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none;}
+.nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{background:var(--amber)!important;color:#fff!important;padding:8px 16px;border-radius:6px;font-weight:600!important;white-space:nowrap;}
+.autofit-badge{display:flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid rgba(255,255,255,.15);border-radius:20px;font-size:10px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.autofit-dot{width:5px;height:5px;border-radius:50%;background:#6BCF7F;flex-shrink:0;}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.nav-burger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s;}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* MOBILE DRAWER */
+.nav-drawer{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:var(--dark2);z-index:199;overflow-y:auto;padding:2rem var(--px) 6rem;flex-direction:column;}
+.nav-drawer.open{display:flex;}
+.nav-drawer a{display:block;font-size:22px;font-family:'Barlow Condensed',sans-serif;font-weight:700;color:rgba(255,255,255,.75);text-decoration:none;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.07);letter-spacing:.3px;}
+.nav-drawer a:hover{color:#fff;}
+.nav-drawer-cta{margin-top:2rem!important;background:var(--amber);color:#fff!important;text-align:center;padding:1rem!important;border-radius:var(--radius);font-weight:700!important;border-bottom:none!important;}
+.nav-drawer-badge{display:inline-flex;align-items:center;gap:6px;margin-top:1.5rem;padding:6px 12px;border:1px solid rgba(255,255,255,.15);border-radius:20px;font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:1px;text-transform:uppercase;}
+
+/* HERO */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('web_img_exterior1.jpg');background-size:cover;background-position:center 40%;filter:brightness(.42) saturate(.75);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(17,18,16,.88) 0%,rgba(17,18,16,.62) 55%,rgba(17,18,16,.1) 100%);}
+.hero-accent-bar{position:absolute;top:0;left:0;width:4px;height:100%;background:var(--amber);}
+.hero-content{position:relative;z-index:2;padding:4rem var(--px) 10rem calc(var(--px) + 1rem);max-width:680px;width:100%;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;}
+.hero-eyebrow::before{content:'';display:block;width:22px;height:2px;background:var(--amber);}
+.hero-headline{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(56px,10vw,86px);line-height:.9;color:#fff;letter-spacing:-1px;margin-bottom:1.5rem;}
+.hero-headline em{font-style:normal;color:var(--amber);}
+.hero-sub{font-size:clamp(14px,2.5vw,16px);font-weight:300;color:rgba(255,255,255,.62);line-height:1.75;margin-bottom:2rem;max-width:440px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-stats{position:absolute;bottom:2rem;left:calc(var(--px) + 1rem);display:flex;gap:2rem;z-index:3;flex-wrap:wrap;}
+.hero-stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(26px,5vw,40px);color:#fff;line-height:1;}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.3px;margin-top:3px;}
+.hero-stat-divider{width:1px;height:38px;background:rgba(255,255,255,.12);align-self:center;}
+.hero-card{position:absolute;right:3rem;bottom:3rem;z-index:4;width:255px;background:rgba(28,29,25,.93);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);overflow:hidden;backdrop-filter:blur(8px);}
+.hero-card img{width:100%;height:150px;object-fit:cover;}
+.hero-card-body{padding:12px 15px;}
+.hero-card-label{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);margin-bottom:3px;}
+.hero-card-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:#fff;}
+
+/* BUTTONS */
+.btn-primary{background:var(--amber);color:#fff;padding:13px 24px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s;}
+.btn-primary:hover{background:var(--amber-light);}
+.btn-outline{background:transparent;color:rgba(255,255,255,.82);padding:13px 24px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.22);display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{border-color:rgba(255,255,255,.5);color:#fff;}
+
+/* TRUST BAR */
+.trust-bar{background:var(--amber);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.trust-bar-inner{display:flex;align-items:stretch;min-width:max-content;}
+.trust-item{display:flex;align-items:center;gap:10px;padding:16px 22px;border-right:1px solid rgba(255,255,255,.22);flex-shrink:0;}
+.trust-item:last-child{border-right:none;}
+.trust-icon{font-size:22px;}
+.trust-text strong{display:block;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;}
+.trust-text span{font-size:11px;color:rgba(255,255,255,.72);white-space:nowrap;}
+
+/* SECTION COMMONS */
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1;color:var(--text);letter-spacing:-.5px;margin-bottom:1rem;}
+.section-lead{font-size:15px;color:var(--muted);line-height:1.75;max-width:520px;}
+
+/* ÜBER UNS */
+.about{display:grid;grid-template-columns:1fr 1fr;}
+.about-visual{position:relative;min-height:520px;}
+.about-visual img{width:100%;height:100%;object-fit:cover;object-position:center 55%;}
+.about-caption{position:absolute;bottom:1.25rem;left:1.25rem;right:1.25rem;background:rgba(17,18,16,.84);border-radius:var(--radius);padding:12px 16px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);}
+.about-caption strong{font-size:13.5px;color:#fff;display:block;font-weight:600;}
+.about-caption span{font-size:11.5px;color:rgba(255,255,255,.48);}
+.about-content{padding:4rem var(--px);background:var(--white);display:flex;flex-direction:column;justify-content:center;}
+.team-badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding:10px 14px;background:var(--amber-pale);border:1px solid #F0DEB0;border-radius:9px;}
+.team-badge-text{font-size:13px;font-weight:600;color:var(--text);}
+.team-badge-sub{font-size:11.5px;color:var(--muted);}
+.about-feature{display:flex;gap:14px;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--border);}
+.about-feature:last-of-type{border-bottom:none;}
+.about-feature-icon{width:42px;height:42px;border-radius:9px;background:var(--amber-pale);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.about-feature-title{font-weight:600;font-size:14px;color:var(--text);margin-bottom:2px;}
+.about-feature-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* SERVICES */
+.services{padding:5rem var(--px);background:var(--white);}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);border:1.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.service-card{background:var(--white);padding:2rem 1.75rem;transition:background .25s;}
+.service-card:hover{background:var(--amber-pale);}
+.service-card.featured{background:var(--dark);}
+.service-card.featured .service-title{color:#fff;}
+.service-card.featured .service-desc{color:rgba(255,255,255,.5);}
+.service-card.featured .service-arrow{color:var(--amber-light);}
+.service-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--border);letter-spacing:1px;margin-bottom:1.25rem;}
+.service-card.featured .service-num{color:rgba(255,255,255,.15);}
+.service-icon{width:48px;height:48px;border-radius:9px;background:var(--amber-pale);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;font-size:22px;}
+.service-card.featured .service-icon{background:rgba(212,137,26,.15);}
+.service-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:.4rem;}
+.service-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+.service-arrow{display:inline-flex;align-items:center;gap:4px;margin-top:1rem;font-size:12px;font-weight:600;color:var(--amber);text-decoration:none;}
+
+/* SERVICE TAG LIST */
+.service-list{padding:0 var(--px) 5rem;}
+.service-list-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:1.1rem;}
+.service-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.service-tag{padding:6px 13px;background:var(--white);border:1px solid var(--border);border-radius:20px;font-size:13px;color:var(--muted);}
+
+/* PHOTO ROW */
+.photo-row{display:grid;grid-template-columns:3fr 2fr;height:400px;}
+.photo-row-main{position:relative;overflow:hidden;}
+.photo-row-main img{width:100%;height:100%;object-fit:cover;object-position:center 35%;}
+.photo-row-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,18,16,.72) 0%,transparent 50%);}
+.photo-row-text{position:absolute;bottom:1.75rem;left:2rem;}
+.photo-row-text .badge{display:inline-block;padding:4px 10px;background:var(--amber);border-radius:4px;font-size:10.5px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;}
+.photo-row-text h3{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:#fff;line-height:1.1;}
+.photo-row-side{display:grid;grid-template-rows:1fr 1fr;}
+.photo-row-side-img{position:relative;overflow:hidden;}
+.photo-row-side-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+.photo-row-side-img:first-child{border-bottom:3px solid var(--white);}
+.photo-row-side-img .side-label{position:absolute;bottom:0;left:0;right:0;background:rgba(17,18,16,.82);padding:9px 14px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.78);}
+
+/* LPG */
+.lpg{background:var(--dark);padding:5rem var(--px);position:relative;overflow:hidden;}
+.lpg-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(212,137,26,.07) 0%,transparent 60%);pointer-events:none;}
+.lpg-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2;}
+.lpg-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;}
+.lpg-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1;color:#fff;margin-bottom:1.25rem;}
+.lpg-title em{font-style:normal;color:var(--amber);}
+.lpg-body{font-size:14.5px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:1.75rem;}
+.lpg-brands{display:flex;gap:8px;flex-wrap:wrap;}
+.lpg-brand{padding:6px 14px;border:1px solid rgba(255,255,255,.14);border-radius:20px;font-size:11px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:1.2px;text-transform:uppercase;}
+.lpg-benefits{display:grid;gap:1rem;}
+.lpg-benefit{display:flex;gap:13px;align-items:flex-start;padding:1.1rem 1.3rem;border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);background:rgba(255,255,255,.03);}
+.lpg-benefit-icon{width:38px;height:38px;border-radius:8px;background:rgba(212,137,26,.18);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.lpg-benefit-title{font-weight:600;font-size:13.5px;color:#fff;margin-bottom:2px;}
+.lpg-benefit-desc{font-size:12.5px;color:rgba(255,255,255,.4);line-height:1.5;}
+
+/* TRIKE */
+.trike{display:grid;grid-template-columns:1fr 1fr;min-height:520px;}
+.trike-photo{position:relative;overflow:hidden;}
+.trike-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+.trike-overlay{position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(17,18,16,.8) 100%);}
+.trike-content{background:var(--dark2);padding:4rem var(--px);display:flex;flex-direction:column;justify-content:center;}
+.trike-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;}
+.trike-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1;color:#fff;margin-bottom:1.1rem;}
+.trike-title em{font-style:normal;color:var(--amber);}
+.trike-body{font-size:14.5px;color:rgba(255,255,255,.52);line-height:1.8;margin-bottom:1.75rem;}
+.trike-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.75rem;}
+.trike-chip{padding:5px 13px;border:1px solid rgba(255,255,255,.12);border-radius:20px;font-size:12px;font-weight:500;color:rgba(255,255,255,.58);}
+
+/* TERMIN */
+.appointment{background:var(--amber-pale);border-top:1px solid #F0DEB0;border-bottom:1px solid #F0DEB0;padding:5rem var(--px);}
+.appointment-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.appt-form{background:#fff;border-radius:var(--radius-lg);padding:2.25rem;box-shadow:0 2px 20px rgba(0,0,0,.06);border:1px solid var(--border);}
+.appt-form-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;color:var(--text);margin-bottom:1.25rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.form-group{display:flex;flex-direction:column;gap:4px;}
+.form-group label{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;}
+.form-group input,.form-group select{padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none;-webkit-appearance:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--amber);}
+.form-submit{width:100%;background:var(--dark);color:#fff;border:none;padding:13px;border-radius:8px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:4px;}
+.appt-steps{display:flex;flex-direction:column;gap:12px;margin-top:1.75rem;}
+.appt-step{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--muted);}
+.appt-step-num{width:22px;height:22px;border-radius:50%;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+
+/* USED CARS */
+.used-cars{background:#F5F4F0;padding:5rem var(--px);border-top:1px solid var(--border);}
+.used-cars-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.25rem;gap:1.5rem;flex-wrap:wrap;}
+.cars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.car-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.car-img{width:100%;height:150px;background:#EEEDE8;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;}
+.car-badge{position:absolute;top:10px;left:10px;background:var(--dark);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:4px;}
+.car-body{padding:1.1rem;}
+.car-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.car-meta{font-size:12px;color:var(--muted);margin-bottom:.7rem;}
+.car-price{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--amber);}
+.car-price span{font-size:12px;font-weight:500;color:var(--muted);font-family:'DM Sans',sans-serif;}
+.car-chips{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+.car-chip{font-size:11px;font-weight:500;color:var(--muted);padding:3px 7px;background:var(--white);border:1px solid var(--border);border-radius:4px;}
+
+/* HOURS & CONTACT */
+.hours-contact{background:var(--white);padding:5rem var(--px);}
+.hours-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.hours-table{width:100%;border-collapse:collapse;margin-top:1.25rem;}
+.hours-table tr{border-bottom:1px solid var(--border);}
+.hours-table td{padding:11px 0;font-size:14px;}
+.hours-table td:first-child{color:var(--muted);}
+.hours-table td:last-child{text-align:right;font-weight:500;}
+.hours-table tr.today td{color:var(--amber);font-weight:600;}
+.contact-cards{display:grid;gap:.9rem;margin-top:1.25rem;}
+.contact-card{display:flex;align-items:center;gap:14px;padding:1.1rem 1.3rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;text-decoration:none;color:var(--text);transition:border-color .2s;}
+.contact-card:hover{border-color:var(--amber);}
+.contact-icon{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.contact-icon.amber{background:var(--amber-pale);}
+.contact-icon.red{background:#FEE8E8;}
+.contact-label{font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.contact-value{font-size:15px;font-weight:600;color:var(--text);}
+.contact-value.red{color:#C0392B;}
+
+/* FOOTER */
+.footer{background:var(--dark);padding:2.5rem var(--px);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.25rem;}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:#fff;}
+.footer-brand span{display:block;font-size:11px;font-weight:400;color:rgba(255,255,255,.28);margin-top:2px;}
+.footer-links{display:flex;gap:1.75rem;list-style:none;}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,.2);}
+
+/* MOBILE STICKY CTA */
+.mobile-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:190;background:var(--dark);border-top:1px solid rgba(255,255,255,.08);padding:10px 1.25rem;grid-template-columns:1fr 1fr;gap:8px;}
+.mobile-cta-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;}
+.mobile-cta-btn.amber{background:var(--amber);color:#fff;}
+.mobile-cta-btn.outline{border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fadeUp .55s .05s ease both;}
+.hero-headline{animation:fadeUp .6s .15s ease both;}
+.hero-sub{animation:fadeUp .6s .25s ease both;}
+.hero-actions{animation:fadeUp .6s .33s ease both;}
+.hero-card{animation:fadeUp .65s .45s ease both;}
+
+/* ─── MOBILE ────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+  .hero{min-height:100svh;align-items:flex-start;padding-top:2rem;}
+  .hero-bg{background-position:center center;}
+  .hero-overlay{background:linear-gradient(180deg,rgba(17,18,16,.92) 0%,rgba(17,18,16,.65) 55%,rgba(17,18,16,.88) 100%);}
+  .hero-content{padding:3rem 1.5rem 9rem 2rem;max-width:100%;}
+  .hero-card{display:none;}
+  .hero-stats{bottom:1.25rem;left:1.25rem;right:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.25rem;background:rgba(17,18,16,.72);border-radius:var(--radius);padding:.9rem 1rem;}
+  .hero-stat-divider{display:none;}
+  .about{grid-template-columns:1fr;}
+  .about-visual{min-height:260px;}
+  .about-content{padding:2.5rem 1.5rem;}
+  .services{padding:3.5rem 1.5rem;}
+  .services-header{flex-direction:column;align-items:flex-start;margin-bottom:2rem;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .service-list{padding:0 1.5rem 3.5rem;}
+  .photo-row{grid-template-columns:1fr;height:260px;}
+  .photo-row-side{display:none;}
+  .lpg{padding:3.5rem 1.5rem;}
+  .lpg-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .trike{grid-template-columns:1fr;}
+  .trike-photo{min-height:240px;}
+  .trike-overlay{background:linear-gradient(180deg,transparent 40%,rgba(17,18,16,.7) 100%);}
+  .trike-content{padding:2.5rem 1.5rem;}
+  .appointment{padding:3.5rem 1.5rem;}
+  .appointment-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .form-row{grid-template-columns:1fr;}
+  .used-cars{padding:3.5rem 1.5rem;}
+  .used-cars-header{flex-direction:column;align-items:flex-start;}
+  .cars-grid{grid-template-columns:1fr;}
+  .hours-contact{padding:3.5rem 1.5rem;}
+  .hours-inner{grid-template-columns:1fr;gap:3rem;}
+  .footer{padding:2rem 1.5rem;}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:1rem;}
+  .footer-links{flex-wrap:wrap;gap:1rem;}
+  .mobile-cta-bar{display:grid;}
+  footer{padding-bottom:4.5rem!important;}
+}
+@media(max-width:560px){
+  .services-grid{grid-template-columns:1fr;}
+  .hero-headline{font-size:clamp(48px,14vw,66px);}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark">AM</div>
+    <div class="nav-logo-text">Autohaus Müller<span class="nav-logo-sub">KFZ-Meisterbetrieb · Allgäu</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#lpg">LPG Gas</a></li>
+    <li><a href="#fahrzeuge">Fahrzeuge</a></li>
+    <li><a href="#trikes">Trikes</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><div class="autofit-badge"><div class="autofit-dot"></div>AUTOFIT Partner</div></li>
+    <li><a href="#termin" class="nav-cta">Termin buchen</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="nav-drawer" id="drawer">
+  <a href="#leistungen">Leistungen</a>
+  <a href="#lpg">LPG Gas</a>
+  <a href="#fahrzeuge">Fahrzeuge</a>
+  <a href="#trikes">Trikes</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="#termin" class="nav-drawer-cta">🗓 Termin vereinbaren</a>
+  <div class="nav-drawer-badge"><div class="autofit-dot"></div>AUTOFIT Partner</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-accent-bar"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Meisterwerkstatt im Herzen des Allgäus</div>
+    <h1 class="hero-headline">Sorgenfrei<br><em>fahren.</em><br>Immer.</h1>
+    <p class="hero-sub">Ihr persönlicher KFZ-Meisterbetrieb in Weitnau – für alles, was Ihr Fahrzeug braucht. Schnell, dauerhaft und bezahlbar. Seit Oktober 2014.</p>
+    <div class="hero-actions">
+      <a href="#termin" class="btn-primary">🗓 Termin vereinbaren</a>
+      <a href="#leistungen" class="btn-outline">Leistungen →</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img src="web_img_showroom.jpg" alt="Unser Showroom" style="object-position:center 60%;">
+    <div class="hero-card-body">
+      <div class="hero-card-label">Unser Showroom</div>
+      <div class="hero-card-title">Persönlich & mit Charakter</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">7</div><div class="hero-stat-label">Mitarbeiter</div></div>
+    <div class="hero-stat-divider"></div>
+    <div><div class="hero-stat-num">5</div><div class="hero-stat-label">Hebebühnen</div></div>
+    <div class="hero-stat-divider"></div>
+    <div><div class="hero-stat-num">110</div><div class="hero-stat-label">PS Trike-Power</div></div>
+    <div class="hero-stat-divider"></div>
+    <div><div class="hero-stat-num">24/7</div><div class="hero-stat-label">Notfall-Telefon</div></div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><div class="trust-icon">🏅</div><div class="trust-text"><strong>KFZ-Meisterbetrieb</strong><span>Qualifiziert seit 23.05.2016</span></div></div>
+    <div class="trust-item"><div class="trust-icon">🔧</div><div class="trust-text"><strong>AUTOFIT Partner</strong><span>Bundesweites Netzwerk</span></div></div>
+    <div class="trust-item"><div class="trust-icon">🔍</div><div class="trust-text"><strong>TÜV Direktannahme</strong><span>Ohne Umwege zum TÜV</span></div></div>
+    <div class="trust-item"><div class="trust-icon">🎓</div><div class="trust-text"><strong>Ausbildungsbetrieb</strong><span>Kfz-Mechatroniker & mehr</span></div></div>
+    <div class="trust-item"><div class="trust-icon">🚿</div><div class="trust-text"><strong>4 Waschanlagen</strong><span>3 Kabinen + Waschstraße</span></div></div>
+    <div class="trust-item"><div class="trust-icon">📍</div><div class="trust-text"><strong>Weitnau · Allgäu</strong><span>Ihr lokaler Partner</span></div></div>
+  </div>
+</div>
+
+<div class="about">
+  <div class="about-visual">
+    <img src="web_img_exterior2.jpg" alt="Autohaus Müller">
+    <div class="about-caption">
+      <strong>Autohaus Müller in Weitnau</strong>
+      <span>Ihr Meisterbetrieb mit Allgäu-Blick – und Herz</span>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow">Über uns</div>
+    <h2 class="section-title">Nah am<br>Kunden.</h2>
+    <div class="team-badge">
+      <span style="font-size:20px;">👥</span>
+      <div><div class="team-badge-text">1 KFZ-Meister · 7 Mitarbeiter</div><div class="team-badge-sub">Inhaber geführt · Ausbildungsbetrieb</div></div>
+    </div>
+    <p style="font-size:14.5px;color:var(--muted);line-height:1.75;margin-bottom:1.5rem;">Seit Oktober 2014 steht Autohaus Müller für umfassenden Auto-Service im Herzen des Allgäus. Wir bilden Kfz-Mechatroniker/innen, Kfz-Kaufleute und Karosseriebauer/innen aus – höchste Qualität und Weiterbildung stehen bei uns an erster Stelle.</p>
+    <div>
+      <div class="about-feature"><div class="about-feature-icon">💻</div><div><div class="about-feature-title">Modernste Bosch-Diagnosetechnik</div><div class="about-feature-desc">FSA-Diagnose-Computer für präzise Fehlerfindung – schnell und transparent.</div></div></div>
+      <div class="about-feature"><div class="about-feature-icon">📐</div><div><div class="about-feature-title">3D-Achsvermessung & Scheinwerfereinstellung</div><div class="about-feature-desc">Hochwertige Spezialausrüstung, die nicht jede Werkstatt hat.</div></div></div>
+      <div class="about-feature"><div class="about-feature-icon">🚿</div><div><div class="about-feature-title">3 Waschkabinen + Waschstraße + Staubsauger</div><div class="about-feature-desc">Komplette Fahrzeugpflege direkt auf dem Gelände.</div></div></div>
+      <div class="about-feature"><div class="about-feature-icon">☕</div><div><div class="about-feature-title">Persönliche Atmosphäre</div><div class="about-feature-desc">Bei uns sind Sie keine Auftragsnummer – unser Showroom lädt zum Verweilen ein.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="leistungen">
+  <div class="services-header">
+    <div>
+      <div class="section-eyebrow">Unsere Leistungen</div>
+      <h2 class="section-title">Alles aus<br>einer Hand.</h2>
+    </div>
+    <p class="section-lead">Von der Routineinspektion bis zur Unfallreparatur – mit modernster Technik, echtem Handwerk und allen Marken.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-num">01</div><div class="service-icon">🔩</div><div class="service-title">Wartung & Inspektion</div><div class="service-desc">Herstellergerechte Wartung aller Marken – Ölwechsel, Zahnriemen, Bremsbeläge, Klimacheck und mehr.</div><a href="#" class="service-arrow">Mehr →</a></div>
+    <div class="service-card featured"><div class="service-num">02</div><div class="service-icon">💻</div><div class="service-title">Diagnose & Reparatur</div><div class="service-desc">Bosch FSA-Diagnose, 3D-Achsvermessung, Scheinwerfereinstellung und Leistungssteigerung.</div><a href="#" class="service-arrow">Mehr →</a></div>
+    <div class="service-card"><div class="service-num">03</div><div class="service-icon">🚗</div><div class="service-title">Unfall & Karosserie</div><div class="service-desc">Unfallreparatur, Glas-Smartrepair und professionelle Instandsetzung aller Schäden.</div><a href="#" class="service-arrow">Mehr →</a></div>
+    <div class="service-card"><div class="service-num">04</div><div class="service-icon">⛽</div><div class="service-title">LPG Gasumrüstung</div><div class="service-desc">Zertifizierter Spezialist. Vialle, Zavoli & Prins. Ab 20.000 km amortisiert sich die Umrüstung.</div><a href="#lpg" class="service-arrow">LPG entdecken →</a></div>
+    <div class="service-card"><div class="service-num">05</div><div class="service-icon">🚗</div><div class="service-title">Reifen & Räder</div><div class="service-desc">Sommer- und Winterreifen, Felgenservice, Rädereinlagerung – alles direkt bei uns.</div><a href="#" class="service-arrow">Mehr →</a></div>
+    <div class="service-card"><div class="service-num">06</div><div class="service-icon">🏍</div><div class="service-title">Trike-Verleih</div><div class="service-desc">Rewaco-Trikes mit bis zu 110 PS – für Stunden, Tage oder ganze Wochenenden im Allgäu.</div><a href="#trikes" class="service-arrow">Trikes ansehen →</a></div>
+  </div>
+</section>
+
+<div class="service-list">
+  <div class="service-list-title">Alle Leistungen im Überblick</div>
+  <div class="service-tags">
+    <div class="service-tag">Sommerreifen</div><div class="service-tag">Winterreifen</div><div class="service-tag">Reifenlagerung</div><div class="service-tag">Batteriewechsel</div><div class="service-tag">Inspektion</div><div class="service-tag">Ölwechsel & Additive</div><div class="service-tag">Zahnriemenwechsel</div><div class="service-tag">Bremsscheibenservice</div><div class="service-tag">Bremssattelservice</div><div class="service-tag">Lichteinstellung</div><div class="service-tag">Scheinwerfereinstellplatz</div><div class="service-tag">3D-Achsvermessung</div><div class="service-tag">Kfz-Diagnose</div><div class="service-tag">Motorservice-Checkup</div><div class="service-tag">Getriebeservice</div><div class="service-tag">Allradservice</div><div class="service-tag">Klimaanlagencheck</div><div class="service-tag">Kühlkreislaufservice</div><div class="service-tag">Elektrofahrzeug-Service</div><div class="service-tag">Elektronische Fahrzeugsysteme</div><div class="service-tag">Fahrwerk & Umbau</div><div class="service-tag">Leistungssteigerung & Tuning</div><div class="service-tag">LPG-Umrüstung</div><div class="service-tag">Unfallreparatur</div><div class="service-tag">Glas-Smartrepair</div><div class="service-tag">Abgaskontrolle (AU)</div><div class="service-tag">TÜV Direktannahme</div><div class="service-tag">Mobilitätsservice</div><div class="service-tag">Waschanlage</div><div class="service-tag">Gebrauchtwagenverkauf</div><div class="service-tag">Autoteile-Verkauf</div>
+  </div>
+</div>
+
+<div class="photo-row">
+  <div class="photo-row-main">
+    <img src="web_img_entrance.jpg" alt="Eingang Autohaus Müller">
+    <div class="photo-row-overlay"></div>
+    <div class="photo-row-text"><div class="badge">Meisterwerkstatt</div><h3>Modernste Ausrüstung.<br>Echtes Handwerk.</h3></div>
+  </div>
+  <div class="photo-row-side">
+    <div class="photo-row-side-img"><img src="web_img_bosch.jpg" alt="Bosch Diagnose" style="object-position:center 20%;"><div class="side-label">Bosch FSA Diagnose-System</div></div>
+    <div class="photo-row-side-img"><img src="web_img_showroom.jpg" alt="Showroom" style="object-position:center 60%;"><div class="side-label">Unser Showroom – mit Geschichte</div></div>
+  </div>
+</div>
+
+<section class="lpg" id="lpg">
+  <div class="lpg-bg"></div>
+  <div class="lpg-inner">
+    <div>
+      <div class="lpg-eyebrow">LPG Autogas · Ihr Spezialist</div>
+      <h2 class="lpg-title">Halb so teuer<br>tanken – <em>dauerhaft.</em></h2>
+      <p class="lpg-body">Als zertifizierter Autogas-Fachbetrieb rüsten wir Ihr Fahrzeug professionell auf Flüssiggas um. Die Kosten liegen je nach Fahrzeug zwischen 1.800 und 3.500 €. Die Investition amortisiert sich bereits nach ca. 20.000 km.</p>
+      <div class="lpg-brands"><div class="lpg-brand">VIALLE</div><div class="lpg-brand">ZAVOLI</div><div class="lpg-brand">PRINS</div><div class="lpg-brand">TÜV-konform</div></div>
+    </div>
+    <div class="lpg-benefits">
+      <div class="lpg-benefit"><div class="lpg-benefit-icon">💰</div><div><div class="lpg-benefit-title">Bis zu 50 % Kraftstoffkosten sparen</div><div class="lpg-benefit-desc">LPG kostet nur ca. die Hälfte von Benzin – gleiche Leistung, halber Preis.</div></div></div>
+      <div class="lpg-benefit"><div class="lpg-benefit-icon">🌿</div><div><div class="lpg-benefit-title">Deutlich weniger CO₂-Emissionen</div><div class="lpg-benefit-desc">Umweltbewusst fahren ohne Reichweitenangst – mit Bivalent-System.</div></div></div>
+      <div class="lpg-benefit"><div class="lpg-benefit-icon">🔐</div><div><div class="lpg-benefit-title">Motorschonende Verbrennung</div><div class="lpg-benefit-desc">Sauberere Verbrennung schont Öl und Motor – längere Lebensdauer.</div></div></div>
+      <div class="lpg-benefit"><div class="lpg-benefit-icon">📋</div><div><div class="lpg-benefit-title">Beratung, Einbau & Zulassung aus einer Hand</div><div class="lpg-benefit-desc">Wir übernehmen die komplette Abwicklung inklusive Fahrzeugpapiere.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="trike" id="trikes">
+  <div class="trike-photo"><img src="web_img_trike.jpg" alt="Rewaco Trike im Allgäu"><div class="trike-overlay"></div></div>
+  <div class="trike-content">
+    <div class="trike-eyebrow">Trikes in Action · Rewaco</div>
+    <h2 class="trike-title">Freiheit auf<br><em>3 Rädern.</em></h2>
+    <p class="trike-body">Rewaco-Trikes der neuesten Generation – mit bis zu 110 PS und Automatikgetriebe. Zu zweit oder allein, stundenweise, tagesweise oder ein ganzes Wochenende lang im Allgäu.</p>
+    <div class="trike-chips"><div class="trike-chip">2-Sitzer</div><div class="trike-chip">3-Sitzer</div><div class="trike-chip">Automatik</div><div class="trike-chip">110 PS</div><div class="trike-chip">Ab wenige Stunden</div></div>
+    <a href="https://trike4you.de" target="_blank" class="btn-primary" style="width:fit-content;">Trike mieten → trike4you.de</a>
+  </div>
+</section>
+
+<section class="appointment" id="termin">
+  <div class="appointment-inner">
+    <div>
+      <div class="section-eyebrow">Online-Terminbuchung</div>
+      <h2 class="section-title">Termin in<br>2 Minuten.</h2>
+      <p class="section-lead">Kein Telefonwarten. Wählen Sie Ihr Anliegen und Wunschtermin – wir melden uns innerhalb von 24 h.</p>
+      <div class="appt-steps">
+        <div class="appt-step"><div class="appt-step-num">1</div>Anliegen & Fahrzeug wählen</div>
+        <div class="appt-step"><div class="appt-step-num">2</div>Datum & Uhrzeit auswählen</div>
+        <div class="appt-step"><div class="appt-step-num">3</div>Bestätigung per SMS oder E-Mail</div>
+      </div>
+    </div>
+    <div class="appt-form">
+      <div class="appt-form-title">Termin anfragen</div>
+      <div class="form-row">
+        <div class="form-group"><label>Vorname</label><input type="text" placeholder="Max"></div>
+        <div class="form-group"><label>Nachname</label><input type="text" placeholder="Mustermann"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Telefon</label><input type="tel" placeholder="+49 ..."></div>
+        <div class="form-group"><label>Fahrzeug</label><input type="text" placeholder="z.B. VW Golf, BJ 2019"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Anliegen</label><select><option>Inspektion / Wartung</option><option>Reparatur</option><option>LPG-Beratung</option><option>Diagnose</option><option>HU / TÜV</option><option>Reifen</option><option>Unfallschaden</option><option>Sonstiges</option></select></div>
+        <div class="form-group"><label>Wunschtermin</label><input type="date"></div>
+      </div>
+      <button class="form-submit">Jetzt Termin anfragen →</button>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">Wir melden uns innerhalb von 24 h bei Ihnen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="used-cars" id="fahrzeuge">
+  <div class="used-cars-header">
+    <div><div class="section-eyebrow">Gebrauchtfahrzeuge</div><h2 class="section-title">Meistergeprüfte<br>Fahrzeuge.</h2></div>
+    <a href="https://reseller.eln.de/11170/vehiclesearch" target="_blank" class="btn-primary" style="align-self:flex-end;">Alle Angebote →</a>
+  </div>
+  <div class="cars-grid">
+    <div class="car-card"><div class="car-img">🚙<div class="car-badge">Neu eingetroffen</div></div><div class="car-body"><div class="car-name">VW Golf VII</div><div class="car-meta">2019 · 1.5 TSI · 130 PS</div><div class="car-price">14.900 € <span>inkl. MwSt.</span></div><div class="car-chips"><div class="car-chip">68.000 km</div><div class="car-chip">Benzin</div><div class="car-chip">TÜV neu</div></div></div></div>
+    <div class="car-card"><div class="car-img" style="background:#F0F4FF;">🚗<div class="car-badge">Meistergeprüft</div></div><div class="car-body"><div class="car-name">BMW 3er Touring</div><div class="car-meta">2017 · 2.0d · 190 PS</div><div class="car-price">18.500 € <span>inkl. MwSt.</span></div><div class="car-chips"><div class="car-chip">95.000 km</div><div class="car-chip">Diesel</div><div class="car-chip">Navi</div></div></div></div>
+    <div class="car-card"><div class="car-img" style="background:#F5F5F0;">🔍</div><div class="car-body"><div class="car-name">Ihr Wunschauto?</div><div class="car-meta">Rückrufanfrage stellen</div><p style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;">Wir suchen aktiv nach Ihrem Fahrzeug – sprechen Sie uns an.</p><a href="#termin" class="service-arrow" style="margin-top:1rem;display:inline-flex;">Anfrage senden →</a></div></div>
+  </div>
+</section>
+
+<section class="hours-contact" id="kontakt">
+  <div class="hours-inner">
+    <div>
+      <div class="section-eyebrow">Öffnungszeiten</div>
+      <h2 class="section-title" style="font-size:clamp(30px,5vw,42px);">Wann dürfen<br>wir helfen?</h2>
+      <table class="hours-table">
+        <tr class="today"><td>Montag</td><td>8:30 – 20:00 Uhr</td></tr>
+        <tr><td>Dienstag</td><td>8:30 – 20:00 Uhr</td></tr>
+        <tr><td>Mittwoch</td><td>8:30 – 20:00 Uhr</td></tr>
+        <tr><td>Donnerstag</td><td>8:30 – 20:00 Uhr</td></tr>
+        <tr><td>Freitag</td><td>8:30 – 16:00 Uhr</td></tr>
+        <tr><td>Samstag</td><td style="color:var(--muted);">Geschlossen</td></tr>
+        <tr><td>Sonntag</td><td style="color:var(--muted);">Geschlossen</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="section-eyebrow">Kontakt</div>
+      <h2 class="section-title" style="font-size:clamp(30px,5vw,42px);">Wir sind<br>für Sie da.</h2>
+      <div class="contact-cards">
+        <a href="tel:+4983759297491" class="contact-card"><div class="contact-icon amber">📞</div><div><div class="contact-label">Telefon</div><div class="contact-value">+49 (0)8375 – 9297 491</div></div></a>
+        <a href="tel:+4916090237081" class="contact-card"><div class="contact-icon red">🚨</div><div><div class="contact-label">Notfall-Telefon (24/7)</div><div class="contact-value red">+49 (0)160 – 9023 7081</div></div></a>
+        <a href="mailto:www.auto-weitnau@t-online.de" class="contact-card"><div class="contact-icon amber">✉️</div><div><div class="contact-label">E-Mail</div><div class="contact-value">www.auto-weitnau@t-online.de</div></div></a>
+        <a href="https://www.auto-weitnau.de/UeBER-UNS/So-Finden-Sie-uns/" target="_blank" class="contact-card"><div class="contact-icon amber">📍</div><div><div class="contact-label">Adresse & Anfahrt</div><div class="contact-value">Weitnau im Allgäu</div></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Autohaus Müller · KFZ-Meisterbetrieb<span>AUTOFIT Partner · TÜV Direktannahme · Weitnau im Allgäu · Seit 2014</span></div>
+    <ul class="footer-links">
+      <li><a href="https://www.auto-weitnau.de/KONTAKT/IMPRESSUM/" target="_blank">Impressum</a></li>
+      <li><a href="https://www.auto-weitnau.de/KONTAKT/DATENSCHUTZ/" target="_blank">Datenschutz</a></li>
+      <li><a href="https://www.auto-weitnau.de/KONTAKT/AGB-WERKSTATT/" target="_blank">AGB</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Autohaus Müller, Weitnau</div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar">
+  <a href="tel:+4983759297491" class="mobile-cta-btn outline">📞 Anrufen</a>
+  <a href="#termin" class="mobile-cta-btn amber">🗓 Termin buchen</a>
+</div>
+
+<script>
+const burger=document.getElementById('burger');
+const drawer=document.getElementById('drawer');
+burger.addEventListener('click',()=>{
+  burger.classList.toggle('open');
+  drawer.classList.toggle('open');
+  document.body.style.overflow=drawer.classList.contains('open')?'hidden':'';
+});
+drawer.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    burger.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow='';
+  });
+});
+</script>
+</body>
+</html>
